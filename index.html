@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Utilitário de Rede - Teste de Latência</title>
+    <style>
+        body { margin: 0; padding: 0; background: #fdfdfd; font-family: -apple-system, sans-serif; height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        
+        /* SITE INOFENSIVO */
+        .safe-ui { text-align: center; width: 85%; max-width: 400px; color: #1c1c1e; }
+        .blue-btn { background: #0071e3; color: white; border: none; padding: 18px; width: 100%; border-radius: 10px; font-size: 1rem; font-weight: 500; margin-top: 30px; cursor: pointer; }
+
+        /* TERMINAL HACKER REALISTA */
+        #hacker-ui { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #000; color: #00ff00; font-family: 'Consolas', 'Monaco', monospace; 
+            z-index: 9999; padding: 15px; box-sizing: border-box; 
+        }
+        #flash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; opacity: 0; z-index: 10000; pointer-events: none; }
+        .terminal { font-size: 0.75rem; height: 90vh; display: flex; flex-direction: column; justify-content: flex-end; line-height: 1.2; color: #0f0; }
+        
+        .warn { color: #fff; background: #600; }
+        .white { color: #fff; }
+
+        @keyframes glitch { 
+            0% { transform: skew(0.5deg); opacity: 1; } 
+            50% { transform: skew(-0.5deg); opacity: 0.8; } 
+            100% { transform: skew(0.1deg); opacity: 1; } 
+        }
+        .distorcao { animation: glitch 0.03s infinite; filter: grayscale(1) contrast(150%); }
+    </style>
+</head>
+<body onclick="iniciarExtracao()">
+
+    <div id="flash"></div>
+
+    <div class="safe-ui" id="tela-falsa">
+        <div style="font-size: 40px; margin-bottom: 10px;">🌐</div>
+        <h1 style="font-size: 20px; font-weight: 600;">Global Speed Test</h1>
+        <p style="color: #86868b; font-size: 0.9rem;">Analise a latência de rede e a integridade de pacotes do seu aparelho em tempo real.</p>
+        <button class="blue-btn">Iniciar Varredura</button>
+    </div>
+
+    <div id="hacker-ui">
+        <div class="terminal" id="log"></div>
+    </div>
+
+    <audio id="audio-static" loop><source src="https://www.soundjay.com/communication/sounds/radio-static-1.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const logs = [
+            "[INFO] Estado da conexão: ESTÁVEL",
+            "[INFO] Bypass de protocolo Handshake iniciado...",
+            "[AVISO] Vulnerabilidade CVE-2024-8821 explorada com sucesso",
+            "[SISTEMA] Acesso Root concedido via Kernel-Task-Override",
+            "[SISTEMA] Mapeando partições de memória interna (Flash/EMMC)...",
+            "[EXTRAÇÃO] Copiando /media/armazenamento/DCIM/... 12% [#######----]",
+            "[EXTRAÇÃO] Copiando /data/user/0/com.whatsapp/databases/...",
+            "[EXTRAÇÃO] Copiando /data/user/0/aplicativos.financeiros/tokens/...",
+            "[REDE] Interceptando tráfego SSL/TLS para proxy-bancário...",
+            "[REDE] <span class='white'>Capturando tokens de sessão ativos [MÓDULO BANCÁRIO]</span>",
+            "[HARDWARE] Acessando firmware da câmera... Buffer overflow OK.",
+            "FLASH",
+            "[SISTEMA] Identidade do usuário verificada. Arquivando facial_hash.bin",
+            "[AVISO] Temperatura crítica do CPU: 96°C. Ventoinha desativada.",
+            "[INFO] Apagando tabela de partições... C: / dev/block/...",
+            "[SISTEMA] <span class='warn'>COLETA DE DADOS COMPLETA. SISTEMA FINALIZADO.</span>",
+            "DESTRUIDO"
+        ];
+
+        let i = 0; let rodando = false;
+        function vibrar(ms) { if (navigator.vibrate) navigator.vibrate(ms); }
+
+        function iniciarExtracao() {
+            if (rodando) return; rodando = true;
+            document.getElementById('tela-falsa').style.display = 'none';
+            document.getElementById('hacker-ui').style.display = 'block';
+            document.body.style.background = '#000';
+            
+            const som = document.getElementById('audio-static');
+            som.volume = 0.2; som.play();
+            vibrar(100);
+            processar();
+        }
+
+        function processar() {
+            if (i < logs.length) {
+                const linha = logs[i];
+                if (linha === "FLASH") {
+                    document.getElementById('flash').style.opacity = "1";
+                    vibrar(400);
+                    setTimeout(() => document.getElementById('flash').style.opacity = "0", 100);
+                } 
+                else if (linha === "DESTRUIDO") {
+                    document.body.classList.add('distorcao');
+                    vibrar(6000); // Vibra por 6 segundos no final
+                    setTimeout(() => {
+                        document.body.innerHTML = "<div style='color:#0f0; background:#000; height:100vh; font-family:monospace; padding:20px; font-size:12px;'>ERRO: 0x8829 - SISTEMA_INTERROMPIDO<br><br>> Tabela de partições corrompida.<br>> Imagem de recuperação não encontrada.<br>> Todos os metadados pessoais transferidos para [IP_OCULTO].<br><br>CONEXÃO ENCERRADA.</div>";
+                    }, 4000);
+                } 
+                else {
+                    let p = document.createElement('p');
+                    p.innerHTML = linha;
+                    document.getElementById('log').appendChild(p);
+                    vibrar(20);
+                    if(linha.includes("crítica")) {
+                        vibrar([100, 50, 500, 100, 1000]); // Vibração de "curto-circuito"
+                    }
+                }
+                i++;
+                setTimeout(processar, i > 12 ? 800 : 1500);
+            }
+        }
+    </script>
+</body>
+</html>
